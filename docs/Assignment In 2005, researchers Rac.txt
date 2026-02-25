@@ -1,0 +1,62 @@
+Assignment: In 2005, researchers Rachel Mullet and Lauren Garafola did a senior research project in which they studied a  phenomenon called Inattentional Blindness (IB). IB refers to situations in which a person fails to see an obvious stimulus  right in front of his eyes. In their study, Rachel and Lauren had subjects view an online video showing college students 
+passing basketballs to each other, and the task was to count the number of times students in white shirts passed the basketball. During the video, a person in a black gorilla suit walked though the picture in a very obvious way. At the end of the video, subjects were asked if they saw the gorilla. Most did not!
+
+Rachel and Lauren hypothesized that IB could be described using the performance on the Stroop Color Word test. This test produces three scores: 
+"W": word alone, i.e., a score derived from reading a list of color words such as red, green, black, 
+"C": color alone, in which a score is derived from naming the color in which a series of Xs are printed, and 
+"CW":  the Stroop task, in which a score is derived from the subject's attempt to name the color  in which a color word is printed when the word and the color do not agree.
+
+Assess the hypothesis stated by Rachel and Lauren correct using the data below. The data are in the table below, in which the response, "seen", is coded as 0=no and 1=yes.
+
+
+
+      "seen"	"W"	"C"	"CW"
+"1"	0	126	86	64
+"2"	0	118	76	54
+"3"	0	61	66	44
+"4"	0	69	48	32
+"5"	0	57	59	42
+"6"	0	78	64	53
+"7"	0	114	61	41
+"8"	0	81	85	47
+"9"	0	73	57	33
+"10"	0	93	50	45
+"11"	0	116	92	49
+"12"	0	156	70	45
+"13"	0	90	66	48
+"14"	0	120	73	49
+"15"	0	99	68	44
+"16"	0	113	110	47
+"17"	0	103	78	52
+"18"	0	123	61	28
+"19"	0	86	65	42
+"20"	0	99	77	51
+"21"	0	102	77	54
+"22"	0	120	74	53
+"23"	0	128	100	56
+"24"	0	100	89	56
+"25"	0	95	61	37
+"26"	0	80	55	36
+"27"	0	98	92	51
+"28"	0	111	90	52
+"29"	0	101	85	45
+"30"	0	102	78	51
+"31"	1	100	66	48
+"32"	1	112	78	55
+"33"	1	82	84	37
+"34"	1	72	63	46
+"35"	1	72	65	47
+"36"	1	89	71	49
+"37"	1	108	46	29
+"38"	1	88	70	49
+"39"	1	116	83	67
+"40"	1	100	69	39
+"41"	1	99	70	43
+"42"	1	93	63	36
+"43"	1	100	93	62
+"44"	1	110	76	56
+"45"	1	100	83	36
+"46"	1	106	71	49
+"47"	1	115	112	66
+"48"	1	120	87	54
+"49"	1	97	82	41
