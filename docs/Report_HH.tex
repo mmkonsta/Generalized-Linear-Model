@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{setspace}
+
+\geometry{margin=1in}
+\setstretch{1.12}
+
+\title{Can Stroop Performance Explain Inattentional Blindness?\\A Generalized Linear Model Analysis}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+\noindent The scientific question is whether inattentional blindness (IB), measured here by whether a subject reported seeing a gorilla in a selective-attention video, can be explained by performance on the Stroop Color Word test. The response variable is \texttt{seen}, coded 0 for not seeing the gorilla and 1 for seeing it. The candidate explanatory variables are the three Stroop scores: \texttt{W} (word alone), \texttt{C} (color alone), and \texttt{CW} (color-word interference score).
+
+\noindent Because the outcome is binary, a Gaussian linear model is not appropriate. A Bernoulli/binomial generalized linear model (GLM) with logit link is the standard model for relating a binary response to quantitative predictors. Logistic regression models the conditional probability of seeing the gorilla while ensuring fitted probabilities remain in the unit interval. It also provides a direct framework for testing whether the Stroop measures jointly improve prediction beyond an intercept-only baseline.
+
+\noindent The assignment question is therefore framed as a logistic regression problem: do the Stroop scores jointly explain variation in the probability of seeing the gorilla?
+
+\section{Methods}
+
+Let $Y_i$ denote the response for subject $i$, where $Y_i = 1$ if the gorilla was seen and $Y_i = 0$ otherwise. For $i = 1, \dots, 49$,
+\[
+Y_i \sim \text{Bernoulli}(p_i),
+\]
+where
+\[
+p_i = P(Y_i = 1 \mid W_i, C_i, CW_i).
+\]
+The primary confirmatory model was the main-effects logistic regression
+\[
+\operatorname{logit}(p_i) = \log\!\left(\frac{p_i}{1-p_i}\right)
+= \beta_0 + \beta_1 W_i + \beta_2 C_i + \beta_3 CW_i.
+\]
+
+\noindent The primary null and alternative hypotheses were
+\[
+H_0 : \beta_1 = \beta_2 = \beta_3 = 0
+\qquad \text{versus} \qquad
+H_A : \text{at least one of } \beta_1,\beta_2,\beta_3 \text{ is nonzero}.
+\]
+\noindent This is the global test of whether Stroop performance jointly contributes to explaining \texttt{seen}. The primary inferential procedure was the likelihood-ratio (LR) test comparing the main-effects model with the intercept-only model. Wald $z$ tests for individual coefficients were treated as secondary because the scientific question is joint rather than term-by-term.
+
+\noindent Exploratory follow-up analyses were conducted only after the confirmatory model, motivated by the possibility that the relationship between Stroop performance and the log-odds of seeing the gorilla might be nonlinear. The main exploratory extension added a quadratic term for $W$. In centered form, this model may be written as
+\[
+\operatorname{logit}(p_i)
+= \beta_0 + \beta_1 W_{ci} + \beta_{11}W_{ci}^2 + \beta_2 C_{ci} + \beta_3 CW_{ci}.
+\]
+where centered predictors subtract sample means. Centering does not change fitted values or likelihood-ratio comparisons; it only changes the interpretation of coefficients and may improve numerical stability. More elaborate second-order models were considered only as exploratory sensitivity analyses and were not used for the primary conclusion.
+
+\noindent Because these are ungrouped Bernoulli observations with continuous covariates, omnibus goodness-of-fit chi-square calibrations were not used as the main basis for scientific inference. The main evidence comes from nested model comparisons and coefficient estimates.
+
+\section{Results}
+
+\subsection{Descriptive summary}
+
+\noindent The sample size was $n = 49$, with 19 subjects (38.8\%) reporting that they saw the gorilla and 30 (61.2\%) not seeing it. The two groups had very similar average Stroop scores. Among those who did not see the gorilla, the means were $W = 100.4$, $C = 73.8$, and $CW = 46.7$; among those who did see it, the means were $W = 98.9$, $C = 75.4$, and $CW = 47.8$. This descriptive similarity already suggests that any relationship is likely to be weak in a simple linear-logit model.
+
+\subsection{Primary confirmatory logistic regression}
+
+Table~\ref{tab:primary} summarizes the fitted main-effects logistic regression. All three slope estimates were small in magnitude, and each individual Wald test was far from conventional significance thresholds.
+
+\begin{table}[ht]
+\centering
+\caption{Primary main-effects logistic regression for \texttt{seen} on \texttt{W}, \texttt{C}, and \texttt{CW}.}
+\label{tab:primary}
+\begin{tabular}{lrrrr}
+\toprule
+Predictor & Estimate & Std.\ Error & $z$ & $p$-value \\
+\midrule
+Intercept & $-0.7560$ & $1.9687$ & $-0.384$ & $0.701$ \\
+$W$       & $-0.0095$ & $0.0181$ & $-0.524$ & $0.600$ \\
+$C$       & $\phantom{-}0.0076$ & $0.0279$ & $\phantom{-}0.273$ & $0.785$ \\
+$CW$      & $\phantom{-}0.0144$ & $0.0442$ & $\phantom{-}0.325$ & $0.745$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Substantively, these estimates indicate almost no linear association between the Stroop variables and the log-odds of seeing the gorilla once the other Stroop measures are held fixed. For example, the estimated coefficient for $W$ is $-0.0095$, corresponding to an adjusted odds ratio of approximately $\exp(-0.0095) \approx 0.99$ per one-point increase in $W$, a change that is negligible relative to its uncertainty.
+
+\noindent The confirmatory result is the global likelihood-ratio test comparing the intercept-only model with the main-effects model. The null deviance was 65.438 on 48 degrees of freedom, and the residual deviance of the main-effects model was 64.946 on 45 degrees of freedom. Thus the deviance reduction was only
+\[
+\Delta D = 65.438 - 64.946 = 0.491,
+\]
+which, on 3 degrees of freedom, gives
+\[
+\chi^2_{(3)} = 0.491, \qquad p = 0.9208.
+\]
+
+\noindent This is the central confirmatory finding. The data provide essentially no evidence that the three Stroop scores, in the prespecified linear-logit main-effects form, jointly improve prediction of whether the gorilla was seen.
+
+\subsection{Secondary term-by-term tests}
+
+\noindent As secondary analyses, individual nested LR tests and Wald tests were examined for each predictor conditional on the others. The LR $p$-values were 0.596 for $W$, 0.785 for $C$, and 0.745 for $CW$. These results are fully consistent with Table~\ref{tab:primary}: none of the three Stroop measures showed evidence of an individual adjusted linear effect. However, these one-degree-of-freedom tests are secondary to the global test and do not alter the primary conclusion.
+
+\section{Exploratory nonlinear follow-up}
+
+\noindent Residual-based exploratory work suggested that the relationship with $W$ might depart from linearity on the logit scale, so a quadratic term in $W$ was added as a follow-up:
+\[
+\operatorname{logit}(p_i)
+= \beta_0 + \beta_1 W_{ci} + \beta_{11}W_{ci}^2 + \beta_2 C_{ci} + \beta_3 CW_{ci}.
+\]
+In this exploratory model, the estimated quadratic coefficient was negative,
+\[
+\widehat{\beta}_{11} = -0.00190, \qquad \text{SE} = 0.00111,
+\]
+with Wald $p = 0.088$. The LR comparison with the main-effects model yielded
+\[
+\chi^2_{(1)} = 4.313, \qquad p = 0.0378,
+\]
+whereas the corresponding score test gave $p = 0.0916$. Thus the evidence for a quadratic contribution of $W$ is not uniform across standard testing frameworks: it appears suggestive under the LR test, but weaker under Wald and score tests.
+
+\noindent This instability becomes clearer when the entire $W$ block is considered. Comparing the model containing only $C$ and $CW$ with the exploratory model containing $W$, $W^2$, $C$, and $CW$ gave
+\[
+\chi^2_{(2)} = 4.594, \qquad p = 0.1006.
+\]
+Likewise, the reduced quadratic model with only $W$ and $W^2$ did not significantly improve fit over the intercept-only model,
+\[
+\chi^2_{(2)} = 4.457, \qquad p = 0.1077.
+\]
+\noindent Therefore, although a quadratic term in $W$ may capture some departure from strict linearity, the overall evidence remains weak once one asks whether the nonlinear $W$ component produces a clearly supported model in its own right.
+
+\noindent Table~\ref{tab:comparisons} summarizes the main nested comparisons.
+
+\begin{table}[ht]
+\centering
+\caption{Nested likelihood-ratio comparisons for confirmatory and exploratory models.}
+\label{tab:comparisons}
+\begin{tabular}{lrrr}
+\toprule
+Comparison & $\Delta D$ & df & $p$-value \\
+\midrule
+Intercept-only vs.\ $W+C+CW$ & 0.491 & 3 & 0.9208 \\
+$W+C+CW$ vs.\ $W+W^2+C+CW$ & 4.313 & 1 & 0.0378 \\
+$C+CW$ vs.\ $W+W^2+C+CW$ & 4.594 & 2 & 0.1006 \\
+Intercept-only vs.\ $W+W^2$ & 4.457 & 2 & 0.1077 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Broader second-order model searches also produced some apparent improvements in fit, including an additive quadratic model in all three centered predictors. However, these larger models were developed after looking at the data, involve substantially more parameters, and were fitted with only 49 observations and 19 events. As a result, they are best interpreted as hypothesis-generating rather than confirmatory. They do not overturn the principal result that the prespecified main-effects logistic model is not supported.
+
+\section{Discussion}
+
+\noindent The confirmatory analysis gives a clear answer to the research question. Under the prespecified Bernoulli logistic regression with linear main effects for $W$, $C$, and $CW$, there is no evidence that Stroop Color Word performance explains inattentional blindness as measured by whether subjects saw the gorilla. The global likelihood-ratio test is extremely small and non-significant ($p=0.9208$), and the individual coefficient tests likewise show no meaningful signal.
+
+\noindent This conclusion should be distinguished from the exploratory findings. Once nonlinear terms were entertained, especially a quadratic term for $W$, there was some indication that the relationship between Stroop performance and the probability of seeing the gorilla might not be linear on the logit scale. However, that indication was modest and test-dependent. The LR test for adding $W^2$ was below 0.05, but the corresponding Wald and score tests were not, and neither the joint $W$-block test nor the univariate quadratic-$W$ model produced a conventional global rejection against simpler baselines. Accordingly, the nonlinear results should be described as tentative rather than definitive.
+
+\noindent Sample size is an important consideration. With only 49 subjects and 19 observed successes, there is limited information for fitting multi-parameter logistic models, especially second-order expansions. This increases the risk that more elaborate models capitalize on idiosyncrasies of the observed sample rather than stable underlying structure. Parsimony therefore matters: the absence of support for the primary three-predictor main-effects model should carry more weight than apparent gains from post hoc model searching.
+
+\noindent No causal interpretation is warranted. The analysis addresses association and predictive structure, not causal mechanisms. Within that scope, the main result is a lack of confirmatory evidence for the original hypothesis in its prespecified linear-logit form.
+
+\section{Conclusion}
+
+\noindent The appropriate primary analysis is a Bernoulli logistic regression of \texttt{seen} on the three Stroop scores \texttt{W}, \texttt{C}, and \texttt{CW}. That confirmatory model does not support the hypothesis that Stroop performance explains inattentional blindness: the three predictors jointly fail to improve fit over the intercept-only model ($\chi^2_{(3)} = 0.491$, $p = 0.9208$). Secondary tests for the individual coefficients are likewise non-significant.
+
+\noindent There is some exploratory, but not confirmatory, evidence that the association with \texttt{W} may be nonlinear, as a quadratic term in \texttt{W} reduced deviance in a post hoc comparison. Because that evidence is weak, test-dependent, and arises from exploratory model expansion in a small sample, it should be interpreted cautiously. The most defensible final answer is therefore that these data do \emph{not} provide confirmatory evidence that inattentional blindness can be explained by Stroop Color Word test performance in the prespecified main-effects logistic regression model, although a possible nonlinear relationship—particularly involving \texttt{W}—could be investigated in a larger independent study.
+
+\end{document}
